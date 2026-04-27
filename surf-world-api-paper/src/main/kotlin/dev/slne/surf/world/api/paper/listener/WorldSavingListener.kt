@@ -19,6 +19,10 @@ class WorldSavingListener(val worldsInstance: WorldsInstance) : Listener {
         if (event.isSaveChunk) {
             worldsInstance.launch {
                 worldsInstance.worldManager.saveChunk(event.chunk)
+
+                event.chunk.entities.forEach {
+                    worldsInstance.worldManager.saveEntity(event.chunk, it)
+                }
             }
         }
     }

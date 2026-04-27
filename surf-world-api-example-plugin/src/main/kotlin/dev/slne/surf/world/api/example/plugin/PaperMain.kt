@@ -25,6 +25,6 @@ class PaperMain : SuspendingJavaPlugin() {
     }
 
     override suspend fun onDisableAsync() {
-
+        
     }
 }
